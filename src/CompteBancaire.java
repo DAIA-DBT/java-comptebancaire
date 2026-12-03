@@ -30,12 +30,23 @@ public class CompteBancaire {
         return this.solde;
     }
 
-    public void depot(double montant) {
-        solde += montant;
+    public double getId() {
+        return this.id;
     }
 
-    public void retrait(double montant) {
-        solde -= montant;
+    public double depot(double montant) {
+        solde += montant;
+        //
+        return solde;
+    }
+
+    public boolean  retrait(double montant) {
+        if (solde < montant ) {
+        System.out.println("Le compte doit etre superieur ou egale 0");
+            return false;
+        } else solde -= montant;
+        //
+        return true;
     }
 
     @Override
